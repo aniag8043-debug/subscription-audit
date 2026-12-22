@@ -205,6 +205,7 @@
         'sheet.colVerdict': 'Verdict',
         'sheet.colMonthly': 'Monthly',
         'sheet.colAnnual': 'Annual',
+        'sheet.tableHint': 'Swipe the table sideways for Monthly & Annual →',
         'sheet.total': 'Total · {n} subscriptions',
         'sheet.emptyTitle': 'No subscriptions yet',
         'sheet.emptyHint': 'Add one on the left, or load an example preset.',
@@ -500,6 +501,7 @@
         'sheet.colVerdict': '판정',
         'sheet.colMonthly': '월 환산',
         'sheet.colAnnual': '연 환산',
+        'sheet.tableHint': '표를 옆으로 밀어 월·연 환산을 보세요 →',
         'sheet.total': '합계 · 구독 {n}개',
         'sheet.emptyTitle': '아직 구독이 없습니다',
         'sheet.emptyHint': '왼쪽에서 추가하거나 예시 프리셋을 불러오세요.',
@@ -1051,6 +1053,7 @@
       h += '</ul></section>';
 
       /* --- Subscription table --- */
+      h += '<p class="table-hint" aria-hidden="true">' + esc(ui['sheet.tableHint']) + '</p>';
       h += '<div class="table-scroll"><table class="subtable"><thead><tr>'
         + '<th class="c-no" scope="col">' + esc(ui['sheet.colNo']) + '</th>'
         + '<th class="c-sub" scope="col">' + esc(ui['sheet.colSub']) + '</th>'

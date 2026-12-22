@@ -285,6 +285,7 @@
   .share-name { flex: 1; min-width: 0; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .share-val { font-family: var(--mono); font-size: 10px; color: var(--ink-soft); white-space: nowrap; }
 
+  .table-hint { display: none; }
   .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .subtable { width: 100%; border-collapse: collapse; margin-top: 8px; }
   .subtable th { text-align: left; font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 5px 6px; border-bottom: 1.5px solid var(--ink); white-space: nowrap; }
@@ -493,6 +494,7 @@
     .kpi:nth-child(4) { border-top: 1px solid var(--line); }
     .kpi-num { font-size: 22px; }
     .share-legend { grid-template-columns: 1fr; }
+    .table-hint { display: block; margin: 8px 0 0; font-size: 11px; color: var(--muted); }
     .subtable { min-width: 520px; }
     .subtable th, .subtable td { padding-left: 4px; padding-right: 4px; }
     .c-bill { font-size: 10px; }
@@ -1091,6 +1093,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

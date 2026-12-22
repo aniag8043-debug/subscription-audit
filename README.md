@@ -81,6 +81,19 @@ Each row has:
 python3 publish_subscription_audit.py   # reads $GITHUB_NAENGSUSTUDIO_PAT (vault) — never printed
 ```
 
-## QA log (filled on deploy)
+## QA log (2026-12-22, live browser + DOM)
 
-- _pending_
+- **i18n**: HTML `data-i18n*` 141 keys + JS-referenced keys = **234 keys per language**, missing 0 in either language. `esprima` parse OK.
+- **First visit (browser lang `ko`)**: loads the Korean Employee preset automatically — 9 rows, `₩159,940 / 월`, `₩1,919,280 / 년`, `₩745,200` savings, `₩97,840` after audit.
+- **EN toggle (preset still active)**: reloads the English Employee preset — `$153.78 / mo`, `$1,845.39 / yr`, `$744.00` savings, `$91.78` after audit.
+- **Verdict edit**: clicking Cancel on Netflix changed the line to `Applying 3 verdicts saves $929.88…` and cleared the preset highlight.
+- **Currency conversion after edits**: EN → KO kept the English names and converted every amount at ₩1,400 (`$15.49 → ₩21,700`, `$99.99 → ₩140,000`, downgrade `$4 → ₩5,600`).
+- **Add / edit / delete**: `+ 구독 추가` → `10 / 20`, new placeholder row on the sheet; typing `Notion Plus` and `15000` updated the sheet live (`₩15,000 / 월`); category → Work & creativity moved the category share; usage → Rarely showed the `거의 안 씀 — 해지 검토` nudge; delete returned to `9 / 20` with a toast.
+- **Export JSON** (4,813 B): 9 subscriptions, `monthlySpend 215366.67`, `annualSpend 2584400`, `annualSavings 1302000`, 8 category shares.
+- **Export CSV** (1,146 B, UTF-8 BOM, 20 lines): totals block + header + 9 rows + total row.
+- **Print / PDF**: EN and KO both print **exactly 1 page, 595 × 841.9 pt (A4 portrait)** — rendered and visually checked (`screenshots/subaudit-print-*-p1.png`).
+- **Layout**: 1920 px viewport `scrollWidth` 1905 (no horizontal overflow); 390 px mobile viewport `scrollWidth` 390 (no overflow). On mobile the 7-column sheet table sits in `.table-scroll` (client 316 / scroll 520) with a one-line swipe hint.
+- **Links**: 56 hrefs (50 external) — every external link except the canonical URL and the YouTube channel carries `utm_source=webtool6&utm_medium=organic`; `LAUNCH50` 30, Gumroad 14 (paid guide 09 ×2, Monday Reset ×3), Amazon 6 (2 ASINs), Etsy 10 (all `naengsustudio.etsy.com`), hub 13; **www-Etsy links 0 · paid Notion product-id fragment 0** (also enforced by the publish script); 2 script tags (JSON-LD + app.js), third-party requests 0; 3 ad slots empty and hidden.
+- **Fixed during QA**: (1) `presetItems()` read `state.lang` before `state` was assigned on first load → commit `842b468`; (2) `.stat-num` 21 → 16.5 px so KRW numbers do not overflow, sheet placeholder → `Name (optional)` → commit `4d2a2a0`; (3) mobile sheet table wrapped in a horizontal scroll container + hint → commit `8e61b9e` (hint + v4/v5 in the next commit).
+- **Screenshots** (`screenshots/`, `read_file` reviewed): desktop EN/KO top, builder, sheet, resources, footer; mobile EN top, builder, sheet, table; print EN + KO PDFs and page PNGs.
+- Temporary same-origin mobile QA wrapper `qa-mobile.html` was used for the 390 px captures and removed from the repo afterwards.
