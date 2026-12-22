@@ -47,11 +47,12 @@ Each row has:
 - **AdSense slots reserved (3, hidden while empty):** `#ad-slot-top`, `#ad-slot-side`, `#ad-slot-inline`. `.ad-slot:empty { display: none; }` — left empty on purpose, no ad script is loaded (0원 지출, 광고 없음).
 - **Every outbound link carries `utm_source=webtool6&utm_medium=organic`** (YouTube channel link excluded).
 - **Live products only:**
-  - **Featured (new) — Gumroad paid guide 09:** `2027 Monthly Budget & Subscription Audit System` — 16-page A4 PDF + 3 CSV templates — `$7` → **`$3.50`** with `LAUNCH50` (`https://aniag7.gumroad.com/l/2027-budget-subscription-audit?code=LAUNCH50&utm_source=webtool6&utm_medium=organic`) — shown in the done-CTA ribbon next to the builder and as the first featured card in the resources grid.
+  - **Featured — Gumroad paid guide 09:** `2027 Monthly Budget & Subscription Audit System` — 16-page A4 PDF + 3 CSV templates — `$7` → **`$3.50`** with `LAUNCH50` (`https://aniag7.gumroad.com/l/2027-budget-subscription-audit?code=LAUNCH50&utm_source=webtool6&utm_medium=organic`) — shown in the done-CTA ribbon next to the builder and as the first featured card in the resources grid.
+  - **Gumroad paid guide 10 (new):** `2027 Meeting & Decision Operating System` — 16-page A4 PDF + 3 CSV templates + 5 AI prompts — `$7` → **`$3.50`** with `LAUNCH50` (`https://aniag7.gumroad.com/l/2027-meeting-decision-os?code=LAUNCH50&utm_source=webtool6&utm_medium=organic`) — last card in the resources grid.
   - Free: hub, micro tools 01 `prompt-builder`, 02 `habit-tracker`, 03 `weekly-timeblock`, 04 `work-email-builder`, 05 `okr-roadmap`, **Gumroad Monday Reset & 3-Line Meeting Summary Pack ($0+ lead magnet)** `monday-reset-meeting-pack`, Gumroad Free Starter Kit ($0+), Notion Korean Lite
   - Gumroad, 50% off with `LAUNCH50` (code attached to every link): All-in-One Master Bundle ($39 → $19.50) · Minimalist Planner ($9 → $4.50) · 30 AI Prompts ($7 → $3.50) · Second Brain & Life OS ($12 → $6.00) · Executive AI Prompt Bible ($15 → $7.50) · New Year & Spring Pack ($9 → $4.50) · 4K Wallpaper & Backdrop Pack ($7 → $3.50) · store link
   - Amazon (live 2): Executive AI Prompt Bible — Kindle $7.99 (`B0HX4DQXVJ`) · 2027 Minimalist Daily & Weekly Planner — Paperback $14.99 (`B0HX4LBDPH`)
-  - Etsy (Share & Save link `https://naengsustudio.etsy.com/` only — no `www.` Etsy links): planner `4645923815` · 4K backdrop `4646134358` · stickers `4646145510` · shop
+  - Etsy (Share & Save link `https://naengsustudio.etsy.com/` only — no `www.` Etsy links): planner `4645923815` · 4K backdrop `4646134358` · stickers `4646145510` · budget audit `4646254691` ($8.90) · shop · `Live · 7` badge
   - **Quiet CTA strip** at the bottom: hub · Etsy shop · Amazon live 2 · Gumroad free Monday Reset pack
   - **The paid Korean Notion product URL appears 0 times** — enforced by the publish script (it refuses to publish if the product page id fragment shows up in any file), together with any `www.` Etsy link.
 - Done-CTA ribbon after the builder + full resources section + footer AI disclosure.
@@ -68,7 +69,7 @@ Each row has:
 | `index.html` | Page shell, full CSS (warm cream editorial system), print stylesheet |
 | `app.js` | i18n dictionary (EN/KO, 233 keys each), state, totals, sheet rendering, events, JSON/CSV export |
 | `assets/fonts/*.ttf` | EB Garamond · Inter · JetBrains Mono (local, 7 files) |
-| `assets/cover-*.jpg` | Product covers (10 incl. the new paid guide 09) |
+| `assets/cover-*.jpg` | Product covers (11 incl. paid guides 09 & 10) |
 | `assets/favicon.svg`, `assets/og-image-1200x630.jpg` | Icon + social preview |
 | `build_og.py` | Rebuilds the 1200×630 OG image with Pillow |
 | `publish_subscription_audit.py` | Creates the repo, pushes files with the Git Data API, enables Pages, verifies live |
