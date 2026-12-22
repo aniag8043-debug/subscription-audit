@@ -285,6 +285,7 @@
   .share-name { flex: 1; min-width: 0; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .share-val { font-family: var(--mono); font-size: 10px; color: var(--ink-soft); white-space: nowrap; }
 
+  .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .subtable { width: 100%; border-collapse: collapse; margin-top: 8px; }
   .subtable th { text-align: left; font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 5px 6px; border-bottom: 1.5px solid var(--ink); white-space: nowrap; }
   .subtable td { padding: 6px 6px; border-bottom: 1px dotted var(--line); vertical-align: middle; font-size: 12px; }
@@ -492,6 +493,7 @@
     .kpi:nth-child(4) { border-top: 1px solid var(--line); }
     .kpi-num { font-size: 22px; }
     .share-legend { grid-template-columns: 1fr; }
+    .subtable { min-width: 520px; }
     .subtable th, .subtable td { padding-left: 4px; padding-right: 4px; }
     .c-bill { font-size: 10px; }
     .subtable .c-num { font-size: 9.5px; }
@@ -544,7 +546,8 @@
     .share-item { font-size: 6.9pt; }
     .share-dot { width: 2.2mm; height: 2.2mm; }
     .share-val { font-size: 6.6pt; }
-    .subtable { margin-top: 2.2mm; }
+    .table-scroll { overflow: visible !important; }
+    .subtable { margin-top: 2.2mm; min-width: 0 !important; }
     .subtable th { font-size: 6.2pt; padding: .8mm 1.2mm; border-bottom-width: 1pt; }
     .subtable td { padding: 1.05mm 1.2mm; }
     .subtable .c-no { font-size: 6.6pt; width: 6mm; }
@@ -1088,6 +1091,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

@@ -1051,7 +1051,7 @@
       h += '</ul></section>';
 
       /* --- Subscription table --- */
-      h += '<table class="subtable"><thead><tr>'
+      h += '<div class="table-scroll"><table class="subtable"><thead><tr>'
         + '<th class="c-no" scope="col">' + esc(ui['sheet.colNo']) + '</th>'
         + '<th class="c-sub" scope="col">' + esc(ui['sheet.colSub']) + '</th>'
         + '<th class="c-bill" scope="col">' + esc(ui['sheet.colBilling']) + '</th>'
@@ -1079,7 +1079,7 @@
         + '<td class="t-label" colspan="5">' + esc(fill(ui['sheet.total'], { n: state.items.length })) + '</td>'
         + '<td class="c-num">' + esc(fmtMoney(t.monthly)) + '</td>'
         + '<td class="c-num">' + esc(fmtMoney(t.annual)) + '</td>'
-        + '</tr></tfoot></table>';
+        + '</tr></tfoot></table></div>';
 
       /* --- Savings line --- */
       if (t.verdictCount > 0) {
