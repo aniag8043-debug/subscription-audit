@@ -722,8 +722,8 @@
     };
   }
 
-  function presetItems(id) {
-    var p = DICT[state.lang].presets[id];
+  function presetItems(id, lang) {
+    var p = DICT[lang || state.lang].presets[id];
     if (!p) return [];
     return p.items.map(function (x) {
       return {
@@ -767,7 +767,7 @@
       } catch (e) { /* fall through to the first-visit example */ }
     }
     // First visit: pre-fill the Employee example in the detected language.
-    s.items = presetItems('employee');
+    s.items = presetItems('employee', s.lang);
     s.samplePreset = 'employee';
     return s;
   }
